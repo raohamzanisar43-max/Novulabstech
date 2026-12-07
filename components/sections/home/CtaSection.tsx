@@ -43,7 +43,7 @@ const CtaSection: React.FC = () => {
         }, 4000);
       })
       .catch((err) => {
-        console.error('EmailJS error:', err);
+        console.warn('EmailJS error:', err);
         setFormError(true);
         const emailError = err && typeof err === 'object' ? err as { status?: number; text?: string } : {};
         const status = emailError.status ? ` (status ${emailError.status})` : '';

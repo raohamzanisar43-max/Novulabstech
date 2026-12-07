@@ -6082,6 +6082,23 @@ input, textarea, select { min-width: 0; }
   object-fit: cover;
   object-position: top center;
 }
+
+/* Huma is a transparent cutout, so recreate the supplied blue/white card
+   artwork behind her instead of treating the PNG like a full-bleed photo. */
+.creative-leader-card.huma-card {
+  background:
+    linear-gradient(to bottom, transparent 54%, rgba(10, 108, 255, .96) 92%),
+    linear-gradient(90deg, #fff 0 24%, #087ff1 24% 76%, #fff 76% 100%) !important;
+}
+.creative-leader-card.huma-card img {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  z-index: 1;
+}
+.creative-leader-card.huma-card span {
+  z-index: 2;
+  background: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .creative-team-stage[data-reveal='is-visible'] .creative-team-photo,
   .creative-team-stage[data-reveal='is-visible'] .creative-team-cap .w { animation: none; opacity: 1; translate: 0 0; }
@@ -6607,6 +6624,24 @@ h1, h2, h3, h4, h5, h6,
 .creative-leader-card span { background: none; padding: 40px 18px 16px; text-align: left; }
 .creative-leader-card strong { font-size: 1.05rem; }
 .creative-leader-card small { font-size: .82rem; opacity: .92; }
+
+/* Keep the five leader cards in a clear 3-over-2 composition. */
+.creative-leaders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  justify-items: center;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.creative-leader-card { width: min(100%, 340px); }
+@media (max-width: 700px) {
+  .creative-leaders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .creative-leader-card { width: 100%; }
+}
 
 /* ===== HOME: technologies section (techstack-*) ===== */
 .techstack-head { max-width: 760px; margin: 0 auto 44px; text-align: center; }

@@ -29,6 +29,7 @@ const leaderLinkedIn: Record<string, string> = {
   'muneeb-ali-jaffari': 'https://www.linkedin.com/in/moneeb-ali-jaffari-cams-acbi-39ba59116/',
   'fatima-nisar': 'https://www.linkedin.com/in/fatima-nisar-525801251/',
   'hanzla-bin-haleem': 'https://www.linkedin.com/in/hanzlahaleem9211/',
+  'huma-qureshi': 'https://www.linkedin.com/in/huma-qureshi-190034237/',
   'hamza-nisar': 'https://www.linkedin.com/in/raohamzanisar/',
 };
 
@@ -62,11 +63,12 @@ const creativeTeam: CreativeMember[] = [
 ];
 
 const partner: LeaderCard = {
-  key: 'hamza-nisar',
-  img: '/team/hamza-nisar.png',
-  alt: 'Hamza Nisar, Tech Lead at NovuLabs',
-  name: 'Hamza Nisar',
-  role: 'Tech Lead',
+  key: 'huma-qureshi',
+  img: '/team/huma-qureshi-card-v2.jpg',
+  alt: 'Huma Qureshi, Manager Operations at NovuLabs',
+  name: 'Huma Qureshi',
+  role: 'Manager Operations',
+  linkedin: leaderLinkedIn['huma-qureshi'],
 };
 
 /** Homepage creative team section. Team data stays in content/siteData.ts. */
@@ -79,8 +81,17 @@ const LeadersSection: React.FC = () => {
     role: member.role,
     linkedin: leaderLinkedIn[member.slug],
   }));
-  // The partner sits between the first two profile cards.
-  const leaders: LeaderCard[] = [profiles[0], partner, ...profiles.slice(1)];
+  // Huma replaces Hamza's position; Hamza remains as the fifth card in the
+  // lower row so the section presents three cards above and two below.
+  const hamza: LeaderCard = {
+    key: 'hamza-nisar',
+    img: '/team/hamza-nisar.png',
+    alt: 'Hamza Nisar, Tech Lead at NovuLabs',
+    name: 'Hamza Nisar',
+    role: 'Tech Lead',
+    linkedin: leaderLinkedIn['hamza-nisar'],
+  };
+  const leaders: LeaderCard[] = [profiles[0], partner, profiles[1], hamza, profiles[2]];
 
   return (
     <section className="sec bg-g z1 creative-team" id="leaders">
@@ -103,13 +114,14 @@ const LeadersSection: React.FC = () => {
 
         <div className="creative-leaders">
           {leaders.map((leader) => (
-            <div className="creative-leader-card" key={leader.key}>
+            <div className={`creative-leader-card${leader.key === 'huma-qureshi' ? ' huma-card' : ''}`} key={leader.key}>
               <Image
                 src={leader.img}
                 alt={leader.alt}
                 width={900}
                 height={1321}
                 quality={100}
+                priority={leader.key === 'huma-qureshi'}
                 sizes="(max-width: 700px) 50vw, 420px"
               />
               <span>

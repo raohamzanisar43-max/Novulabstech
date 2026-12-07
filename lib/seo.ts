@@ -43,6 +43,7 @@ export const ORG = {
   foundingDate: '2015',
 
   email: 'info@novulabs.net',
+  telephone: '+92 326 8292154',
 
   // Sourced from the verified Google Business Profile, which published this
   // number while the website published none; the contact page told people to
@@ -53,8 +54,6 @@ export const ORG = {
   // ('+92-51-XXXXXXX') reads as more established to enterprise and government
   // buyers and strengthens GBP verification. Keep the mobile as secondary if it
   // is the one that actually gets answered.
-  telephone: '+92 326 8292154',
-
   address: {
     // Also taken from the verified GBP, which carried a street address the site
     // had never published. The direction of that gap was the opposite of the

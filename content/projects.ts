@@ -78,4 +78,15 @@ export const liveProjects: LiveProject[] = [
     imageAlt: 'MarketingOS dashboard showing the content editor, brand switcher and list of drafted and scheduled posts',
     url: 'https://content-dashboard-v3-1.onrender.com/',
   },
+  {
+    slug: 'employee-management-system',
+    name: 'Employee Management System',
+    category: 'HR software · Workforce management',
+    description: 'A role-based employee management platform for HR, attendance and leave, with separate access for the CEO, HR, team leads, finance and employees, built on a microservices backend.',
+    features: ['Role-based access', 'Leave management', 'Attendance alerts', 'Microservices'],
+    image: '/projects/ems-dashboard.jpg',
+    imageBg: '#f4f6fb',
+    imageAlt: 'Novu Labs Employee Management System dashboard with attendance, leave and role-based navigation',
+    url: 'https://ems.novulabs.net/',
+  },
 ].filter((project) => !['darbar-shah-chan-chirag', 'sentra-aml'].includes(project.slug));

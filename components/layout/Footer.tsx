@@ -51,7 +51,7 @@ const Footer: React.FC = () => {
         setEmail('');
       })
       .catch((err) => {
-        console.error('Newsletter subscribe failed:', err);
+        console.warn('Newsletter subscribe failed:', err);
         setStatus('error');
       });
   };
@@ -106,21 +106,24 @@ const Footer: React.FC = () => {
                 <a href="mailto:info@novulabs.net" className="ft-contact-item">
                   <i className="bi bi-envelope-fill"></i>info@novulabs.net
                 </a>
+                {ORG.telephone && (
+                  <a
+                    href="https://wa.me/923268292154"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ft-contact-item"
+                    aria-label="Chat with NovuLabs on WhatsApp"
+                  >
+                    <i className="bi bi-whatsapp"></i>
+                    {ORG.telephone}
+                  </a>
+                )}
                 {/* Full NAP in the footer, on every page. Google and answer
                     engines corroborate an entity by finding the same name,
                     address and phone repeated consistently; a city-only line
                     matched nothing the verified Business Profile carried.
                     Rendered from ORG so footer, contact page and schema stay in
                     lockstep. */}
-                {ORG.telephone && (
-                  <a
-                    href={`tel:${ORG.telephone.replace(/\s+/g, '')}`}
-                    className="ft-contact-item"
-                  >
-                    <i className="bi bi-telephone-fill"></i>
-                    {ORG.telephone}
-                  </a>
-                )}
                 <a
                   href={OFFICE_MAP_URL}
                   target="_blank"

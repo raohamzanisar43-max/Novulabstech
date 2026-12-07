@@ -70,7 +70,7 @@ const ContactFormSection: React.FC = () => {
           });
         }, 4000);
     } catch (err) {
-        console.error('EmailJS error:', err);
+        console.warn('EmailJS error:', err);
         setFormError(true);
         const emailError = err && typeof err === 'object' ? err as { status?: number; text?: string } : {};
         const status = emailError.status ? ` (status ${emailError.status})` : '';
@@ -281,22 +281,6 @@ const ContactFormSection: React.FC = () => {
                   number now sit together, and both match GBP for NAP
                   consistency. Rendered from ORG so the page, the footer and the
                   schema cannot drift apart. */}
-              {ORG.telephone && (
-                <div className="cinfo-item">
-                  <div className="cico i-b"><i className="bi bi-telephone-fill"></i></div>
-                  <div>
-                    <div className="cinfo-label">Phone</div>
-                    <p>
-                      <a
-                        href={`tel:${ORG.telephone.replace(/\s+/g, '')}`}
-                        style={{ color: 'var(--p1)' }}
-                      >
-                        {ORG.telephone}
-                      </a>
-                    </p>
-                  </div>
-                </div>
-              )}
               {ORG.address.streetAddress && (
                 <div className="cinfo-item">
                   <div className="cico i-o"><i className="bi bi-geo-alt-fill"></i></div>
