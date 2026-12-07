@@ -250,6 +250,20 @@ export const teamMembers: TeamMemberProfile[] = [
     knowsAbout: ['Business development', 'Client relationships', 'Partnerships'],
   },
   {
+    slug: 'huma-qureshi',
+    name: 'Huma Qureshi',
+    role: 'Manager Operations',
+    img: '/team/huma-qureshi.jpeg',
+    imgAlt: 'Huma Qureshi, Manager Operations at NovuLabs',
+    linkedin: 'https://www.linkedin.com/in/huma-qureshi-190034237/',
+    bio: 'Manages day-to-day operations and keeps teams, processes and client delivery coordinated.',
+    longBio:
+      'Huma Qureshi is the Manager Operations at NovuLabs, focused on keeping day-to-day work organised, coordinated, and dependable. The role connects teams, processes, and priorities so that projects move forward with clarity and clients receive a consistent experience.\n\nThe work covers operational planning, workflow coordination, internal communication, and follow-through on delivery commitments. By keeping responsibilities clear and making sure important details reach the right people at the right time, Huma helps the wider team stay focused on building and supporting software.\n\nHuma\'s approach to operations is centred on accountability, collaboration, and continuous improvement, with an emphasis on practical processes that support people and can be sustained as the organisation grows.',
+    skills: ['Operations management', 'Process coordination', 'Team support'],
+    credentials: [],
+    knowsAbout: ['Operations management', 'Process coordination', 'Team support'],
+  },
+  {
     slug: 'hamza-nisar',
     name: 'Hamza Nisar',
     role: 'Tech Lead',
