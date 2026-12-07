@@ -95,9 +95,9 @@ export const liveProjects: LiveProject[] = [
     category: 'HR software · Workforce management',
     description: 'A role-based employee management platform for HR, attendance and leave, with separate access for the CEO, HR, team leads, finance and employees, built on a microservices backend.',
     features: ['Role-based access', 'Leave management', 'Attendance alerts', 'Microservices'],
-    image: '/projects/ems-dashboard.jpg',
-    imageBg: '#f4f6fb',
-    imageAlt: 'Novu Labs Employee Management System dashboard with attendance, leave and role-based navigation',
+    image: '/projects/ems-login.jpg',
+    imageBg: '#b3cbe0',
+    imageAlt: 'NovuLabs Employee Management System sign-in screen',
     url: 'https://ems.novulabs.net/',
   },
 ].filter((project) => !['darbar-shah-chan-chirag', 'sentra-aml'].includes(project.slug));
