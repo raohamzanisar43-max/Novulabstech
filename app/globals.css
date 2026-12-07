@@ -1366,7 +1366,6 @@ footer::before{
 .ft-legal{display:flex;gap:16px;flex-wrap:wrap}
 .ft-legal a{font-size:.72rem;color:#8797AA;transition:var(--t)}
 .ft-legal a:hover{color:var(--a1);text-shadow:0 0 12px rgba(93,224,230,.42)}
-
 /* ── RESPONSIVE FOOTER ── */
 @media(max-width:767px){
   .ft-bot{flex-direction:column;text-align:center}
@@ -6891,3 +6890,14 @@ h1, h2, h3, h4, h5, h6,
   }
   #hero .hs2-big span { display: block !important; margin: 0 !important; }
 }
+
+/* Footer: Services, Policies, Company and Subscribe sit side by side with one
+   shared, readable heading style (white text was invisible on the light footer). */
+footer .ft-head {
+  font-size: 1rem !important;
+  letter-spacing: .08em;
+  background: none !important;
+  color: #0b73b5 !important;
+  -webkit-text-fill-color: #0b73b5 !important;
+}
+footer .ft-links a { font-size: .95rem; }

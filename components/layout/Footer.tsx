@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import emailjs from '@emailjs/browser';
 import { servicePages } from '@/content/servicePages';
+import { legalPages } from '@/content/legalPages';
 import { OFFICE_MAP_URL, ORG } from '@/lib/seo';
 
 /**
@@ -66,8 +67,8 @@ const Footer: React.FC = () => {
       </div>
       <footer>
         <div className="container">
-          <div className="row g-5 ft-top">
-            <div className="col-lg-3">
+          <div className="row g-4 ft-top">
+            <div className="col-12 col-xl-3">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
                 {/* Same 154KB PNG as the header, below the fold: lazy, sized. */}
                 <Image
@@ -144,7 +145,7 @@ const Footer: React.FC = () => {
               </div>
             </div>
 
-            <div className="col-6 col-lg-3">
+            <div className="col-6 col-md-4 col-xl-2">
               <div className="ft-head">Services</div>
               <ul className="ft-links">
                 {/* Previously seven /services#anchor fragments. Fragments pass
@@ -161,7 +162,22 @@ const Footer: React.FC = () => {
               </ul>
             </div>
 
-            <div className="col-6 col-lg-2">
+            <div className="col-6 col-md-4 col-xl-2">
+              <div className="ft-head">Policies</div>
+              <ul className="ft-links">
+                <li><Link href="/legal"><i className="bi bi-chevron-right"></i>All Legal &amp; Policies</Link></li>
+                {legalPages.map((page) => (
+                  <li key={page.slug}>
+                    <Link href={`/legal/${page.slug}`}>
+                      <i className="bi bi-chevron-right"></i>
+                      {page.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="col-6 col-md-4 col-xl-2">
               <div className="ft-head">Company</div>
               <ul className="ft-links">
                 <li><Link href="/about"><i className="bi bi-chevron-right"></i>About NovuLabs</Link></li>
@@ -178,7 +194,7 @@ const Footer: React.FC = () => {
               </ul>
             </div>
 
-            <div className="col-lg-4">
+            <div className="col-12 col-xl-3">
               <div className="ft-head">Subscribe For Updates</div>
               <p className="ft-tag" style={{ marginBottom: '18px' }}>
                 Monthly fintech, compliance &amp; enterprise tech insights. No spam.
@@ -234,9 +250,6 @@ const Footer: React.FC = () => {
             {/* These four were all href="#" on every page — 4 dead links x
                 every route. /privacy and /privacy-policy both 404'd. */}
             <div className="ft-legal">
-              <Link href="/legal/privacy-policy">Privacy Policy</Link>
-              <Link href="/legal/terms-of-service">Terms of Service</Link>
-              <Link href="/legal/cookie-policy">Cookie Policy</Link>
               <Link href="/site-map">Sitemap</Link>
             </div>
           </div>
