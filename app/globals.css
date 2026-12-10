@@ -6624,7 +6624,7 @@ h1, h2, h3, h4, h5, h6,
 .creative-leader-card strong { font-size: 1.05rem; }
 .creative-leader-card small { font-size: .82rem; opacity: .92; }
 
-/* Keep the five leader cards in a clear 3-over-2 composition. */
+/* Keep the six leader cards in a clear 3-over-3 composition. */
 .creative-leaders {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

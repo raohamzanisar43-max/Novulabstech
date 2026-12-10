@@ -65,9 +65,9 @@ const creativeTeam: CreativeMember[] = [
 const partner: LeaderCard = {
   key: 'huma-qureshi',
   img: '/team/huma-qureshi-card-v2.jpg',
-  alt: 'Huma Qureshi, Manager Operations at NovuLabs',
+  alt: 'Huma Qureshi, Head of Operations at NovuLabs',
   name: 'Huma Qureshi',
-  role: 'Manager Operations',
+  role: 'Head of Operations',
   linkedin: leaderLinkedIn['huma-qureshi'],
 };
 
@@ -81,17 +81,23 @@ const LeadersSection: React.FC = () => {
     role: member.role,
     linkedin: leaderLinkedIn[member.slug],
   }));
-  // Huma replaces Hamza's position; Hamza remains as the fifth card in the
-  // lower row so the section presents three cards above and two below.
+  // Six cards: three above and three below.
   const hamza: LeaderCard = {
     key: 'hamza-nisar',
     img: '/team/hamza-nisar.png',
-    alt: 'Hamza Nisar, Tech Lead at NovuLabs',
+    alt: 'Hamza Nisar, Head of Special Projects at NovuLabs',
     name: 'Hamza Nisar',
-    role: 'Tech Lead',
+    role: 'Head of Special Projects',
     linkedin: leaderLinkedIn['hamza-nisar'],
   };
-  const leaders: LeaderCard[] = [profiles[0], partner, profiles[1], hamza, profiles[2]];
+  const huzaifa: LeaderCard = {
+    key: 'huzaifa-jameel',
+    img: '/team/huzaifa-jameel-card.jpg',
+    alt: 'Huzaifa Jameel, Head of Sales at NovuLabs',
+    name: 'Huzaifa Jameel',
+    role: 'Head of Sales',
+  };
+  const leaders: LeaderCard[] = [profiles[0], partner, profiles[1], hamza, profiles[2], huzaifa];
 
   return (
     <section className="sec bg-g z1 creative-team" id="leaders">
