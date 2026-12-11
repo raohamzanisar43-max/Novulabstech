@@ -33,14 +33,24 @@ const TeamGridSection: React.FC = () => {
               <GlowCard className="gcard h-100">
                 <div className="gcard-body text-center p-4" id={member.slug}>
                   <div className="mb-4" style={{ position: 'relative', width: '120px', height: '120px', margin: '0 auto' }}>
-                    <Image
-                      src={member.img}
-                      alt={member.imgAlt}
-                      width={120}
-                      height={120}
-                      className="rounded-circle"
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', border: '3px solid var(--p1)' }}
-                    />
+                    {member.img ? (
+                      <Image
+                        src={member.img}
+                        alt={member.imgAlt}
+                        width={120}
+                        height={120}
+                        className="rounded-circle"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', border: '3px solid var(--p1)' }}
+                      />
+                    ) : (
+                      <div
+                        className="rounded-circle d-flex align-items-center justify-content-center"
+                        aria-label={member.name}
+                        style={{ width: '100%', height: '100%', border: '3px solid var(--p1)', background: 'var(--bg1)', color: 'var(--p1)', fontSize: '2rem', fontWeight: 700 }}
+                      >
+                        {member.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}
+                      </div>
+                    )}
                   </div>
                   {/* Links to the profile page. Without this the /team/[slug]
                       pages would be reachable only from bylines and the sitemap

@@ -22,15 +22,14 @@ type CreativeMember = {
 const leaderCardImages: Record<string, string> = {
   'muneeb-ali-jaffari': '/team/moneeb-card.jpg',
   'fatima-nisar': '/team/fatima-nisar-card.jpg',
-  'hanzla-bin-haleem': '/team/hanzala-card.jpg',
 };
 
 const leaderLinkedIn: Record<string, string> = {
   'muneeb-ali-jaffari': 'https://www.linkedin.com/in/moneeb-ali-jaffari-cams-acbi-39ba59116/',
   'fatima-nisar': 'https://www.linkedin.com/in/fatima-nisar-525801251/',
-  'hanzla-bin-haleem': 'https://www.linkedin.com/in/hanzlahaleem9211/',
   'huma-qureshi': 'https://www.linkedin.com/in/huma-qureshi-190034237/',
   'hamza-nisar': 'https://www.linkedin.com/in/raohamzanisar/',
+  'huzaifa-jamil': 'https://www.linkedin.com/in/huzaifa-jamil-a783b315b',
 };
 
 type LeaderCard = {
@@ -73,7 +72,7 @@ const partner: LeaderCard = {
 
 /** Homepage creative team section. Team data stays in content/siteData.ts. */
 const LeadersSection: React.FC = () => {
-  const profiles: LeaderCard[] = teamMembers.slice(0, 3).map((member) => ({
+  const profiles: LeaderCard[] = teamMembers.slice(0, 2).map((member) => ({
     key: member.slug,
     img: leaderCardImages[member.slug] ?? member.img,
     alt: member.imgAlt,
@@ -81,7 +80,7 @@ const LeadersSection: React.FC = () => {
     role: member.role,
     linkedin: leaderLinkedIn[member.slug],
   }));
-  // Six cards: three above and three below.
+  // Keep the remaining featured people visible alongside the team profiles.
   const hamza: LeaderCard = {
     key: 'hamza-nisar',
     img: '/team/hamza-nisar.png',
@@ -91,13 +90,14 @@ const LeadersSection: React.FC = () => {
     linkedin: leaderLinkedIn['hamza-nisar'],
   };
   const huzaifa: LeaderCard = {
-    key: 'huzaifa-jameel',
-    img: '/team/huzaifa-jameel-card.jpg',
-    alt: 'Huzaifa Jameel, Head of Sales at NovuLabs',
-    name: 'Huzaifa Jameel',
+    key: 'huzaifa-jamil',
+    img: '/team/huzaifa-jamil-card.jpg',
+    alt: 'Huzaifa Jamil, Head of Sales at NovuLabs',
+    name: 'Huzaifa Jamil',
     role: 'Head of Sales',
+    linkedin: leaderLinkedIn['huzaifa-jamil'],
   };
-  const leaders: LeaderCard[] = [profiles[0], partner, profiles[1], hamza, profiles[2], huzaifa];
+  const leaders: LeaderCard[] = [profiles[0], partner, profiles[1], hamza, huzaifa];
 
   return (
     <section className="sec bg-g z1 creative-team" id="leaders">
@@ -121,15 +121,24 @@ const LeadersSection: React.FC = () => {
         <div className="creative-leaders">
           {leaders.map((leader) => (
             <div className={`creative-leader-card${leader.key === 'huma-qureshi' ? ' huma-card' : ''}`} key={leader.key}>
-              <Image
-                src={leader.img}
-                alt={leader.alt}
-                width={900}
-                height={1321}
-                quality={100}
-                priority={leader.key === 'huma-qureshi'}
-                sizes="(max-width: 700px) 50vw, 420px"
-              />
+              {leader.img ? (
+                <Image
+                  src={leader.img}
+                  alt={leader.alt}
+                  width={900}
+                  height={1321}
+                  quality={100}
+                  priority={leader.key === 'huma-qureshi'}
+                  sizes="(max-width: 700px) 50vw, 420px"
+                />
+              ) : (
+                <div
+                  aria-label={leader.name}
+                  style={{ width: '100%', aspectRatio: '900 / 1321', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(145deg, rgba(93,224,230,.12), rgba(8,118,209,.18))', color: 'var(--p1)', fontSize: 'clamp(3rem, 8vw, 7rem)', fontWeight: 800 }}
+                >
+                  {leader.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}
+                </div>
+              )}
               <span>
                 {leader.linkedin ? (
                   <a

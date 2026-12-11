@@ -70,13 +70,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url,
       title: `${member.name} — ${member.role} at NovuLabs`,
       description: member.longBio,
-      images: [{ url: member.img, width: 1200, height: 1200, alt: member.imgAlt }],
+      ...(member.img
+        ? { images: [{ url: member.img, width: 1200, height: 1200, alt: member.imgAlt }] }
+        : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title: `${member.name} — ${member.role} at NovuLabs`,
       description: metaDescription,
-      images: [member.img],
+      ...(member.img ? { images: [member.img] } : {}),
     },
   };
 }
@@ -142,13 +144,23 @@ export default async function TeamProfilePage({ params }: PageProps) {
           <div className="row justify-content-center g-5">
             <div className="col-lg-4" data-reveal="up">
               <div className="pcard p-4 text-center">
-                <Image
-                  src={member.img}
-                  alt={member.imgAlt}
-                  width={180}
-                  height={180}
-                  style={{ borderRadius: '50%', margin: '0 auto', objectFit: 'cover' }}
-                />
+                {member.img ? (
+                  <Image
+                    src={member.img}
+                    alt={member.imgAlt}
+                    width={180}
+                    height={180}
+                    style={{ borderRadius: '50%', margin: '0 auto', objectFit: 'cover' }}
+                  />
+                ) : (
+                  <div
+                    className="d-flex align-items-center justify-content-center"
+                    aria-label={member.name}
+                    style={{ width: '180px', height: '180px', borderRadius: '50%', margin: '0 auto', border: '3px solid var(--p1)', background: 'var(--bg1)', color: 'var(--p1)', fontSize: '3.5rem', fontWeight: 700 }}
+                  >
+                    {member.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}
+                  </div>
+                )}
                 <h2 className="mt-4" style={{ fontSize: '1.25rem' }}>
                   {member.linkedin ? (
                     <a className="profile-name-link" href={member.linkedin} target="_blank" rel="noopener noreferrer me" aria-label={`${member.name} LinkedIn profile`}>
