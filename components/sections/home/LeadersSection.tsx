@@ -92,9 +92,9 @@ const LeadersSection: React.FC = () => {
   const huzaifa: LeaderCard = {
     key: 'huzaifa-jamil',
     img: '/team/huzaifa-jamil-card.jpg',
-    alt: 'Huzaifa Jamil, Head of Sales at NovuLabs',
+    alt: 'Huzaifa Jamil, Head of Business at NovuLabs',
     name: 'Huzaifa Jamil',
-    role: 'Head of Sales',
+    role: 'Head of Business',
     linkedin: leaderLinkedIn['huzaifa-jamil'],
   };
   const leaders: LeaderCard[] = [profiles[0], partner, profiles[1], hamza, huzaifa];

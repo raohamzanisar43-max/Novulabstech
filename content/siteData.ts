@@ -280,15 +280,15 @@ export const teamMembers: TeamMemberProfile[] = [
   {
     slug: 'huzaifa-jamil',
     name: 'Huzaifa Jamil',
-    role: 'Head of Sales',
+    role: 'Head of Business',
     img: '/team/huzaifa-jamil.jpg',
-    imgAlt: 'Huzaifa Jamil, Head of Sales at NovuLabs',
+    imgAlt: 'Huzaifa Jamil, Head of Business at NovuLabs',
     linkedin: 'https://www.linkedin.com/in/huzaifa-jamil-a783b315b',
-    bio: 'Leads sales, understands what prospective clients need, and connects them with the right NovuLabs team.',
+    bio: 'Leads business, understands what prospective clients need, and connects them with the right NovuLabs team.',
     longBio:
-      'Huzaifa Jamil is the Head of Sales at NovuLabs, focused on client relationships, market development, and connecting organisations with technology solutions that address their real business needs.\n\nThe work covers opportunity development, needs discovery, proposals, and clear communication between clients and the NovuLabs delivery team. By listening carefully to the goals behind each enquiry, Huzaifa helps shape conversations that are practical, transparent, and aligned with the client\'s priorities.\n\nHuzaifa\'s approach to sales is built on trust, responsiveness, and lasting partnerships.',
-    skills: ['Sales leadership', 'Client relationships', 'Partnerships'],
+      'Huzaifa Jamil is the Head of Business at NovuLabs, focused on client relationships, market development, and connecting organisations with technology solutions that address their real business needs.\n\nThe work covers opportunity development, needs discovery, proposals, and clear communication between clients and the NovuLabs delivery team. By listening carefully to the goals behind each enquiry, Huzaifa helps shape conversations that are practical, transparent, and aligned with the client\'s priorities.\n\nHuzaifa\'s approach to sales is built on trust, responsiveness, and lasting partnerships.',
+    skills: ['Business leadership', 'Client relationships', 'Partnerships'],
     credentials: [],
-    knowsAbout: ['Sales leadership', 'Client relationships', 'Partnerships'],
+    knowsAbout: ['Business leadership', 'Client relationships', 'Partnerships'],
   },
 ];
